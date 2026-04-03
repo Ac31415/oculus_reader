@@ -1,10 +1,22 @@
-from oculus_reader.FPS_counter import FPSCounter
-from oculus_reader.buttons_parser import parse_buttons
+try:
+    from oculus_reader.FPS_counter import FPSCounter
+    from oculus_reader.buttons_parser import parse_buttons
+except ModuleNotFoundError:
+    # Support running this file directly: python oculus_reader/reader.py
+    from FPS_counter import FPSCounter
+    from buttons_parser import parse_buttons
 import numpy as np
 import threading
 import time
 import os
-from ppadb.client import Client as AdbClient
+try:
+    from ppadb.client import Client as AdbClient
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Missing dependency 'pure-python-adb' (module: ppadb). "
+        "Install it with: python -m pip install -r requirements.txt "
+        "or: python -m pip install pure-python-adb"
+    ) from exc
 import sys
 
 def eprint(*args, **kwargs):
